@@ -2,10 +2,6 @@
 
 [English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
-## 维护范围
-
-从 0.0.2 起，项目优先修复缺陷、适配 Python 和现有翻译服务的变化，并更新依赖。请保持命令行接口和 JSON 输出稳定。若要增加功能，请先在 Issue 中说明反复遇到的使用场景，以及现有命令的局限。
-
 ## 开发检查
 
 本地开发和所有 CI 任务统一使用 [.python-version](.python-version) 指定的默认 Python 版本，uv 会自动读取。项目支持的版本范围由 [pyproject.toml](pyproject.toml) 中的 `requires-python` 声明。

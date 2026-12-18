@@ -62,7 +62,7 @@ uv tool install .
 ttr en:zh "hello"
 ```
 
-As of 0.0.2, `ttr` is in maintenance mode. See [Contributing](CONTRIBUTING.md) for maintenance priorities, development checks, builds, and versioning.
+For development checks, builds, and versioning, see [Contributing](CONTRIBUTING.md).
 
 ## Backends
 

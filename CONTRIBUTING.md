@@ -2,10 +2,6 @@
 
 [English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
-## Maintenance
-
-Starting with 0.0.2, we prioritize bug fixes, compatibility with Python and the supported translation services, and dependency updates. Keep the CLI and JSON output stable. For a new feature, first describe a recurring use case and the limitations of the current commands in an issue.
-
 ## Development checks
 
 Local development and all CI jobs use the default Python version from [.python-version](.python-version), which uv reads automatically. The supported version range is defined by `requires-python` in [pyproject.toml](pyproject.toml).

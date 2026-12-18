@@ -62,7 +62,7 @@ uv tool install .
 ttr en:zh "hello"
 ```
 
-从 0.0.2 起，`ttr` 进入维护阶段。维护范围、开发检查、构建和版本管理说明见[贡献指南](CONTRIBUTING.zh-CN.md)。
+开发检查、构建和版本管理说明见[贡献指南](CONTRIBUTING.zh-CN.md)。
 
 ## 翻译后端
 
