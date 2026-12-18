@@ -63,7 +63,7 @@ class TranslationCache:
                 SELECT key, translated, backend
                 FROM translations
                 WHERE source = ? AND target = ? AND text = ?
-                ORDER BY used_at DESC, created_at DESC
+                ORDER BY used_at DESC, created_at DESC, rowid DESC
                 LIMIT 1
                 """,
                 (source, target, text),

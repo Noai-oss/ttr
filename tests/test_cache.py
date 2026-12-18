@@ -24,6 +24,15 @@ class CacheTests(unittest.TestCase):
             self.assertEqual(self.cache.get("en", "zh", "hello"), CacheHit("您好", "deepl"))
         self.assertEqual(self.cache.stats(), (2, 1))
 
+    def test_latest_write_wins_within_the_same_second(self):
+        with patch("ttr.cache.time.time", return_value=777):
+            self.cache.set("en", "zh", "hello", "你好", "mymemory")
+            self.cache.set("en", "zh", "hello", "您好", "deepl")
+            self.assertEqual(self.cache.get("en", "zh", "hello"), CacheHit("您好", "deepl"))
+
+            self.cache.set("en", "zh", "hello", "嗨", "mymemory")
+            self.assertEqual(self.cache.get("en", "zh", "hello"), CacheHit("嗨", "mymemory"))
+
     def test_clear(self):
         self.cache.set("en", "zh", "hello", "你好", "test")
         self.assertEqual(self.cache.clear(), 1)
