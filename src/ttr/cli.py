@@ -8,7 +8,7 @@ from . import __version__
 from .cache import TranslationCache
 from .clipboard import read_clipboard, write_clipboard
 from .config import BACKENDS, load_config
-from .errors import TTRError
+from .errors import ClipboardError, TTRError
 from .lang import looks_like_lang_spec, parse_lang_spec
 from .paths import cache_file, glossary_file
 from .translator import Translator
@@ -59,7 +59,10 @@ def translate_cmd(argv: list[str]) -> int:
         print(f"ttr: warning: {warning}", file=sys.stderr)
 
     if ns.copy:
-        write_clipboard(result.text)
+        try:
+            write_clipboard(result.text)
+        except ClipboardError as exc:
+            print(f"ttr: warning: could not copy translation: {exc}", file=sys.stderr)
 
     if ns.json:
         print(

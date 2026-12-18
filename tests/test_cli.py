@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 from ttr.cache import TranslationCache
 from ttr.cli import extract_lang_and_text, main
+from ttr.errors import ClipboardError
+from ttr.glossary import Glossary
 
 
 class CliTests(unittest.TestCase):
@@ -99,6 +101,34 @@ class CliIntegrationTests(unittest.TestCase):
         self.assertFalse(data["cached"])
         self.assertEqual(err.count("warning:"), 1)
         self.assertIn("warning: translation was not cached", err)
+
+    def test_copy_failure_preserves_plain_and_json_output(self):
+        self.cache.set("en", "zh", "hello", "你好", "mymemory")
+        for options in ((), ("--json",)):
+            with (
+                self.subTest(options=options),
+                patch("ttr.cli.write_clipboard", side_effect=ClipboardError("busy")) as copy,
+            ):
+                code, out, err = self.invoke("--offline", "--copy", *options, "en:zh", "hello")
+                copy.assert_called_once_with("你好")
+                self.assertEqual(code, 0)
+                self.assertEqual(json.loads(out)["text"] if options else out.rstrip("\n"), "你好")
+                self.assertEqual(err, "ttr: warning: could not copy translation: busy\n")
+
+    def test_clip_read_failure_still_fails(self):
+        with patch("ttr.cli.read_clipboard", side_effect=ClipboardError("busy")):
+            self.assertEqual(self.invoke("--clip", "en:zh"), (1, "", "ttr: busy\n"))
+
+    def test_lines_load_glossary_once_per_invocation(self):
+        with patch.object(Glossary, "load", wraps=Glossary.load) as load:
+            for expected in ("缓存", "快取"):
+                self.glossary_path.write_text(
+                    f"en\tzh\tcache\t{expected}\nen\tzh\thello\t你好\n", encoding="utf-8"
+                )
+                result = self.invoke("--offline", "--lines", "en:zh", "hello\ncache")
+                self.assertEqual(result, (0, f"你好\n{expected}\n", ""))
+                load.assert_called_once_with()
+                load.reset_mock()
 
     def test_lines_report_actual_cached_backend_and_keep_blank_lines(self):
         self.cache.set("en", "zh", "hello", "你好", "deepl")

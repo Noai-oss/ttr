@@ -74,8 +74,9 @@ class Translator:
                     cached=True,
                 )
 
-        glossary = self.glossary if self.glossary is not None else Glossary.load()
-        exact = glossary.translate_exact(pair.source, pair.target, text)
+        if self.glossary is None:
+            self.glossary = Glossary.load()
+        exact = self.glossary.translate_exact(pair.source, pair.target, text)
         if exact is not None:
             return TranslateResult(exact, pair.source, pair.target, "glossary")
 
