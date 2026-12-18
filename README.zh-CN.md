@@ -32,11 +32,19 @@ ttr --lines --json en:zh "hello"
 
 `--lines` 独立翻译每个非空行，保留译文之间的空行。配合 `--json` 时，如果所有行的结果来源相同，`backend` 显示该来源；来源不同时显示 `mixed`。只有所有非空行都来自缓存，`cached` 才为 `true`。空行不影响这两个字段。
 
+`--clip` 从剪贴板读取原文，读取失败时命令会报错退出。如果 `--copy` 无法将译文写入剪贴板，`ttr` 仍会正常输出结果（包括 JSON），将警告写入标准错误，并成功退出。
+
+## 诊断与缓存
+
+- `ttr doctor` 显示生效的配置、文件路径以及凭据是否已设置。
+- `ttr cache stats` 显示缓存条目数和命中次数。
+- `ttr cache clear` 清空所有缓存译文，保留词表和配置文件。
+
 ## 安装
 
 发行包名为 `ttr-cli`，命令名为 `ttr`。
 
-通过 PyPI 安装（首次发布后可用）：
+使用 Python 3.12 或更高版本从 [PyPI](https://pypi.org/project/ttr-cli/) 安装。
 
 ```bash
 uv tool install ttr-cli
@@ -54,7 +62,7 @@ uv tool install .
 ttr en:zh "hello"
 ```
 
-开发检查、构建和版本管理说明见[贡献指南](CONTRIBUTING.zh-CN.md)。
+从 0.0.2 起，`ttr` 进入维护阶段。维护范围、开发检查、构建和版本管理说明见[贡献指南](CONTRIBUTING.zh-CN.md)。
 
 ## 翻译后端
 
@@ -114,3 +122,7 @@ TTR_CACHE=0
 ```
 
 `TTR_CACHE` 支持 `1/0`、`true/false`、`yes/no`、`on/off`，不区分大小写。TOML 中的 `cache.enabled` 必须使用布尔值 `true` 或 `false`。
+
+## 许可证
+
+[MIT](LICENSE)

@@ -32,11 +32,19 @@ When the source and target languages are the same, `ttr` returns the input uncha
 
 `--lines` translates each nonempty line independently and keeps blank lines between translated lines. With `--json`, `backend` names the backend used by all translated lines, or `mixed` when they differ. `cached` is true only when every nonempty line came from cache. Blank lines do not affect either field.
 
+`--clip` reads the input from the clipboard. A failed read stops the command. If `--copy` cannot write the translation to the clipboard, `ttr` still prints the result (including JSON), warns on stderr, and exits successfully.
+
+## Diagnostics and cache
+
+- `ttr doctor` shows the active settings, file paths, and whether credentials are configured.
+- `ttr cache stats` reports the number of stored translations and cache hits.
+- `ttr cache clear` deletes all cached translations. It leaves the glossary and configuration intact.
+
 ## Install
 
 The distribution is named `ttr-cli`; the command is `ttr`.
 
-From PyPI (available after the first release):
+Install from [PyPI](https://pypi.org/project/ttr-cli/) with Python 3.12 or later.
 
 ```bash
 uv tool install ttr-cli
@@ -54,7 +62,7 @@ uv tool install .
 ttr en:zh "hello"
 ```
 
-For development checks, builds, and versioning, see [Contributing](CONTRIBUTING.md).
+As of 0.0.2, `ttr` is in maintenance mode. See [Contributing](CONTRIBUTING.md) for maintenance priorities, development checks, builds, and versioning.
 
 ## Backends
 
@@ -114,3 +122,7 @@ TTR_CACHE=0
 ```
 
 `TTR_CACHE` accepts `1/0`, `true/false`, `yes/no`, or `on/off` (case-insensitive). In TOML, `cache.enabled` must be a boolean.
+
+## License
+
+[MIT](LICENSE)
